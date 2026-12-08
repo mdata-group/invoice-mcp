@@ -66,29 +66,16 @@
 
 ## 關於 `server.json`
 
-`server.json` 是官方 MCP Registry 的發布用 metadata，**目前尚未發布**，純屬預留。
+`server.json` 是官方 MCP Registry 的發布用 metadata。2026-12-07 已發布 `tw.com.invos/invoice-mcp` 1.0.0。[查詢目前版本](https://registry.modelcontextprotocol.io/v0.1/servers/tw.com.invos%2Finvoice-mcp/versions/latest)。
 
-不上 registry 的理由：本服務需要台灣「發票存摺」App 帳號，registry 上看到它的絕大多數是裝不了的國際使用者；發布 registry 需要建立簽章金鑰並變更 production DNS，成本與收益不成比例。
+發布新版本前，先比對服務端 endpoint、認證方式與安裝指南，再用 `mcp-publisher validate server.json` 檢查。現有 namespace 用 `invos.com.tw` 的 apex DNS TXT 驗證。更新驗證時保留同一筆 record set 的其他 TXT 值。簽章私鑰由維護者保管。完成發布後，確認官方 API 顯示預期版本、`active` 及 `isLatest`。[官方網域驗證說明](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/authentication.mdx)。
 
-### ⚠️ 「靠 topics 讓目錄站收錄」是錯的
+### 下游目錄
 
-2026-08-18 查證：本節原本寫「目錄站（glama、mcp.so 等）主要靠自動爬 GitHub、讀 repo topics 收錄」，**這個機制不存在**。
-
-- **Glama** 的 [收錄方法頁](https://glama.ai/mcp/methodology)寫明：上架靠 **maintainer 主動提交**，且提交者需通過 GitHub OAuth 驗證他對該 repo 有 write/admin 權限。沒有自動爬 GitHub，也不讀 topics。
-- **mcp.so／mcpservers.org** 這類則是靠 submit，或定期 re-scan 上游的 `awesome-mcp-servers` 清單。要被自動收錄，路徑是先進 awesome list，不是設 topics。
-- 更麻煩的是 Glama 的排序訊號 **TDQS** 評的是 **tool 的 JSON Schema**、不是 README；遠端 connector 要被 introspect，需 maintainer 另外提供一組 sandbox 憑證。**本服務沒有金鑰連 `tools/list` 都回 401，所以即使送上去也抓不到 tool 定義、評不了分。**
-
-因此：repo topics（`mcp` `mcp-server` `taiwan` `einvoice` `invoice` `claude-code`）**對目錄站收錄大概沒有作用**，留著無害但不要當成收錄手段。目錄站上架是主動動作，且前置條件是先備好 sandbox 金鑰與測試帳號 —— 屬通路／行銷範圍，不在本 repo 的工作範圍內。
-
-日後若要發布，namespace 為 `tw.com.invos/invoice-mcp`（DNS 驗證），需在 `invos.com.tw` 的 **apex** 加 TXT record（不可放在 selector 下），並以 `mcp-publisher` CLI 發布。上面兩段已包含發布所需的關鍵資訊。
-
-### ⚠️ 別把 Anthropic Directory 和 MCP Registry 混為一談
-
-上面「要建簽章金鑰 + 改 production DNS」的成本**只適用於 open MCP Registry**。[Anthropic 官方文件](https://claude.com/docs/connectors/directory)明寫：「No domain-ownership proof (DNS or `.well-known`) is required—that requirement applies only to the open MCP Registry, not the Anthropic Directory.」
-
-上 Anthropic Connectors Directory 只需要 Team/Enterprise org 與 directory 管理權限，**不需要 DNS 驗證**。
-
-不過**結論不變（兩個都不做）**，理由是：Directory connector 與 custom connector「run on the same infrastructure」，進 Directory 不會解決認證問題；且受眾同樣是絕大多數裝不了的國際使用者。**理由要寫對，別讓下一個人以為「因為 DNS 成本高所以不能上 Directory」。**
+- **Glama** 會同步官方 Registry 的遠端條目。認領 Hosted connector 後，可在 Test Profile 提供獨立測試帳號的唯讀金鑰。Glama 以該帳號執行工具探索及 TDQS 評分。測試帳號使用合成資料，金鑰到期前安排輪替。[Glama FAQ](https://glama.ai/mcp/faq)。
+- **GitHub MCP Registry** 首次收錄需要人工審核。已送件。[收錄申請](https://github.com/github/github-mcp-server/discussions/1257#discussioncomment-20196526)。
+- **Anthropic Connectors Directory** 有自己的公開目錄審核，需登入的遠端服務須使用 OAuth 2.0。現有 Bearer 金鑰用於相容的自訂連接器。[Anthropic 公開目錄政策](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)。
+- **GitHub topics** 供 GitHub 搜尋及分類。新目錄依當時的匯入或投稿流程推進。[官方 Registry 的下游匯入說明](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/registry-aggregators.mdx)。
 
 ## 連結規範
 
@@ -125,7 +112,6 @@ repo 內的 `README.md`、`docs/`、`skills/` 之間用相對路徑即可，那�
 | 教學影片 | 4/34 = 12% | 同上，且截圖已足夠說明 App 內取金鑰流程 |
 | FAQ 章節 | 3/34 = 9% | 內容已落在[疑難排解](troubleshooting.md) |
 | `docs/` index | 9/20 = 45% | 只有 4 個檔，README 已直連全部 |
-| 上官方 registry／目錄站 | —— | 見上方「關於 `server.json`」 |
 
 同一批統計裡**確實過半、而我們照做**的：LICENSE 88%、標題層級無跳級 85%、badge 79%、issue template 53%。
 

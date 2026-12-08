@@ -1,11 +1,5 @@
-# Skills（預留，尚未實作）
+# 發票查詢 Skill
 
-我們正在評估提供 Agent Skill，把使用慣例直接教給你的 AI 工具，例如：
+先依照[官方安裝指南](../README.md#2-設定你的-ai-工具)連接發票存摺 MCP。再依你的 AI 工具說明，載入整個 [`invoice-mcp` Skill 資料夾](invoice-mcp/)。
 
-- 查任何期別前先呼叫 `get_current_invoice_period`，避免民國年算錯
-- `paging.total_pages` 大於 1 時要把每一頁翻完
-- 「今年」涵蓋 6 個期別，不要只查一期就作答
-
-目前這些只寫在[範例 Prompt](../docs/prompts.md)的小技巧裡，需要你自己提醒 AI。
-
-有想法歡迎[開一張 issue](https://github.com/mdata-group/invoice-mcp/issues/new/choose)。
+完成後可用[查詢範例](../docs/prompts.md)測試。查詢會使用你已授權的唯讀連線。
