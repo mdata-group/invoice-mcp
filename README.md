@@ -68,13 +68,10 @@ claude mcp add --scope user --transport http invoice-mcp \
 
 ### Codex CLI
 
-在 Bash 或 Zsh 終端機執行下方第一行，貼上金鑰並按 Enter。輸入時畫面不會顯示金鑰。完成設定後，從同一個終端機啟動 Codex。
+在 Bash 或 Zsh 終端機貼上下方指令並執行。再貼上金鑰並按 Enter。輸入時畫面不會顯示金鑰。完成設定後，從同一個終端機啟動 Codex。
 
 ```bash
-read -r -s INVOICE_MCP_TOKEN
-export INVOICE_MCP_TOKEN
-codex mcp add invoice-mcp --url https://mdata-mcp.invos.com.tw/invoice/mcp \
-  --bearer-token-env-var INVOICE_MCP_TOKEN
+read -r -s INVOICE_MCP_TOKEN && export INVOICE_MCP_TOKEN && codex mcp add invoice-mcp --url https://mdata-mcp.invos.com.tw/invoice/mcp --bearer-token-env-var INVOICE_MCP_TOKEN
 ```
 
 開啟新的終端機時，重新輸入並匯出金鑰即可。已新增的連線設定可從 `codex mcp list` 查看。
