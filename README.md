@@ -68,7 +68,7 @@ claude mcp add --scope user --transport http invoice-mcp \
 
 ### Codex CLI
 
-在終端機執行下方第一行，貼上金鑰並按 Enter。輸入時畫面不會顯示金鑰。接著從同一個終端機啟動 Codex。
+在 Bash 或 Zsh 終端機執行下方第一行，貼上金鑰並按 Enter。輸入時畫面不會顯示金鑰。完成設定後，從同一個終端機啟動 Codex。
 
 ```bash
 read -r -s INVOICE_MCP_TOKEN
