@@ -1,8 +1,8 @@
-# 發票 MCP
+# 發票存摺 MCP
 
 [![endpoint liveness](https://github.com/mdata-group/invoice-mcp/actions/workflows/endpoint-liveness.yml/badge.svg)](https://github.com/mdata-group/invoice-mcp/actions/workflows/endpoint-liveness.yml)
 
-用你自己的 AI 工具查詢你的台灣電子發票。問「我這期中獎了嗎」「今年咖啡花多少」，讓它直接讀你的發票資料回答。
+用 AI 唯讀查詢自己已歸戶的台灣電子發票，包括消費金額、品項與中獎狀態。英文名稱為 invos MCP。
 
 > **前提**：你需要一個台灣「**發票存摺**」App 帳號，並在 App 內產生金鑰。沒有帳號無法使用本服務。
 >
@@ -49,6 +49,12 @@
 
 ## 2. 設定你的 AI 工具
 
+### 請 AI 協助設定
+
+把下面這段貼給你的 AI 工具，再依照指引完成設定。
+
+> 請先閱讀 https://github.com/mdata-group/invoice-mcp#2-設定你的-ai-工具，確認我正在使用的 AI 工具和版本，再帶我設定發票存摺 MCP。請告訴我在哪個設定介面或終端機輸入金鑰，請勿要求我把金鑰貼進對話。設定完成後，先確認能列出兩個唯讀工具，再幫我查目前的發票期別。
+
 ### Claude Code
 
 ```bash
@@ -60,15 +66,18 @@ claude mcp add --scope user --transport http invoice-mcp \
 > `--scope user` 是刻意加的 —— 不帶它的話，設定只綁在你**執行指令當下的資料夾**，換個資料夾開 Claude Code 就會 `/mcp` 看不到工具。這是最常見的雷。
 > 已經踩到 → [`docs/troubleshooting.md`](docs/troubleshooting.md) 有一行自檢指令可以查出設定掛在哪。
 
-### Codex
+### Codex CLI
+
+在終端機執行下方第一行，貼上金鑰並按 Enter。輸入時畫面不會顯示金鑰。接著從同一個終端機啟動 Codex。
 
 ```bash
-codex mcp add --transport http invoice-mcp \
-  https://mdata-mcp.invos.com.tw/invoice/mcp \
-  -H "Authorization: Bearer inv_你的金鑰"
+read -r -s INVOICE_MCP_TOKEN
+export INVOICE_MCP_TOKEN
+codex mcp add invoice-mcp --url https://mdata-mcp.invos.com.tw/invoice/mcp \
+  --bearer-token-env-var INVOICE_MCP_TOKEN
 ```
 
-設定完**重啟工具**，輸入 `/mcp` 應該看得到 `invoice-mcp`。
+開啟新的終端機時，重新輸入並匯出金鑰即可。已新增的連線設定可從 `codex mcp list` 查看。
 
 ### ChatGPT Desktop
 
@@ -142,9 +151,9 @@ codex mcp add --transport http invoice-mcp \
 
 完整除錯與一行自檢指令 → [疑難排解](docs/troubleshooting.md)
 
-## 6. 進階（規劃中）
+## 6. 用 Skill 協助查詢
 
-我們正在評估提供 Agent Skill，把「查整年要跨 6 個期別」「分頁要翻完」這類使用慣例直接教給你的 AI 工具。目前考慮的三條慣例 → [Skills（預留，尚未實作）](skills/README.md)。有想法歡迎[開一張 issue](https://github.com/mdata-group/invoice-mcp/issues/new/choose)。
+完成 MCP 連線後，如果你的 AI 工具能載入 Agent Skills，可使用[發票查詢 Skill](skills/README.md)。Skill 會引導 AI 確認期別、讀完分頁和依日期篩選。也可以直接使用[查詢範例](docs/prompts.md)。
 
 ## 7. 問題回報
 
@@ -156,7 +165,7 @@ codex mcp add --transport http invoice-mcp \
 
 ## 8. 授權
 
-本 repo 的文件、`server.json` 與設定範例以 [MIT](LICENSE) 授權 —— 歡迎轉載、翻譯、引用，請保留著作權標示。
+本 repo 的文件、Agent Skill、`server.json` 與設定範例以 [MIT](LICENSE) 授權 —— 歡迎轉載、翻譯、引用，請保留著作權標示。
 
 `docs/images/` 內的截圖是**發票存摺 App 的產品介面**，著作權歸產品方，**不在 MIT 授權範圍內**，轉載請另行取得同意。
 
