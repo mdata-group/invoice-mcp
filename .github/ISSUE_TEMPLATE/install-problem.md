@@ -11,7 +11,7 @@ labels: install
 
 ## 我用的工具
 
-<!-- Claude Code / Codex / Gemini CLI，含版本 -->
+<!-- 例如 Claude Code、Codex，含版本 -->
 
 ## 作業系統
 

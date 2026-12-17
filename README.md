@@ -1,6 +1,7 @@
 # 發票存摺 MCP
 
 [![endpoint liveness](https://github.com/mdata-group/invoice-mcp/actions/workflows/endpoint-liveness.yml/badge.svg)](https://github.com/mdata-group/invoice-mcp/actions/workflows/endpoint-liveness.yml)
+[![MCP Badge](https://lobehub.com/badge/mcp/mdata-group-invoice-mcp)](https://lobehub.com/mcp/mdata-group-invoice-mcp)
 
 用 AI 唯讀查詢自己已歸戶的台灣電子發票，包括消費金額、品項與中獎狀態。英文名稱為 invos MCP。
 
@@ -43,9 +44,8 @@
 - 金鑰以 `inv_` 開頭，**大小寫敏感**，請逐字複製、不要改動大小寫，也不要自行截斷或補字。
 - 最多同時持有 **5 把**，可隨時在 App 內刪除；刪除後該金鑰立即失去存取權限，且無法復原。
 - 這把金鑰是你發票資料的鑰匙。**不要** commit 進 repo、貼到聊天室、寫進 log。
-- ⚠️ **公開外洩的金鑰可能被系統自動停用** —— 這不只是建議，是會實際發生的保護機制。
 
-> 截圖：iOS，2026-08（App v7.43.2）。Android 入口位置相同，介面樣式略有差異。
+> 截圖：iOS。Android 入口位置相同，介面樣式略有差異。
 
 ## 2. 設定你的 AI 工具
 
@@ -111,8 +111,6 @@ read -r -s INVOICE_MCP_TOKEN && export INVOICE_MCP_TOKEN && codex mcp add invoic
 >
 > **你手上那個版本的實際介面才算數。** 看得到「streamable HTTP + 自訂 header」就試試看；找不到地方填 header，就是還沒支援到你的版本。
 
-**Gemini CLI 使用者請注意**：Google 已於 2026-06-18 讓 Gemini CLI [停止服務個人帳號](https://github.com/google-gemini/gemini-cli/discussions/28017) —— Google AI Pro、Ultra 與免費方案都包含在內，**付費也無法繼續使用**。繼任者是 Antigravity CLI，我們**尚未實測**；若你接通了歡迎[開一張 issue](https://github.com/mdata-group/invoice-mcp/issues/new/choose)告訴我們。
-
 ## 3. 能做什麼
 
 接上後你會看到兩個**唯讀**工具：
@@ -136,7 +134,7 @@ read -r -s INVOICE_MCP_TOKEN && export INVOICE_MCP_TOKEN && codex mcp add invoic
 2. **只有你自己的資料** —— 金鑰對應單一帳號，拿不到任何其他人的發票。
 3. **資料會送到你選的 AI 廠商** —— 查詢結果會進入你自己的 AI 工具，因此會傳送給該工具的模型供應商（例如 Anthropic、OpenAI、Google）。發票存摺不經手、也不負擔這段推理費用。**不想外流的發票，就別在該對話裡查詢它。**
 
-金鑰的控制權在你手上：上限 5 把、**有效期限最長 180 天**（到期自動失效）、可隨時在 App 內刪除且立即生效。此外，**已公開外洩的金鑰可能被系統自動停用**。
+金鑰的控制權在你手上：上限 5 把、**有效期限最長 180 天**（到期自動失效）、可隨時在 App 內刪除且立即生效。
 
 ## 5. 連不上？
 
