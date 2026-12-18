@@ -13,7 +13,7 @@
 「支援哪些 client」這件事同時出現在兩個地方：
 
 - 本 repo `README.md` 的 [設定你的 AI 工具](../README.md#2-設定你的-ai-工具)
-- App 內的設定教學頁（實作在內部 repo，追蹤見下）
+- App 內的設定教學頁
 
 **兩者必須同一個 sprint 內一起改。** 這是本 repo 與 App 內容唯一的重疊項，也是唯一會漂移的地方。
 
@@ -27,7 +27,7 @@
 
 **2026-08-19 更新：連「已知確實連不了的」那張表也砍了。** 原本留的兩列後來都被證實過期 —— Claude Desktop 的自訂 connector 已有 **Request headers** 欄位（[官方文件](https://claude.com/docs/connectors/custom/remote-mcp)，Anthropic 標為 beta、分批放行），Gemini 消費者版也有了 Spark 自訂 app（需 Spark 資格且限美國）。**負面斷言的維護成本最高、危害也最大**，因為它會直接叫使用者不要嘗試。往後只列實測過的，不列連不了的。
 
-**App 內的設定教學頁仍寫著「ChatGPT⋯尚未支援」，這句話已由實測證明為錯**（2026-08-18 實測 ChatGPT Desktop 可用，設定方式已寫入 `README.md`）。**正確處置是把那句話刪掉，不是改成「已支援」** —— 改成後者等於承諾要永久追蹤第三方的支援狀態。該改動不在本 repo，需與 PM 確認文案（追蹤卡在內部 issue tracker）。
+App 內的設定教學頁曾寫著「ChatGPT⋯尚未支援」，2026-08-18 實測證明為錯，之後已刪除。**正確處置是把錯的句子刪掉，不是改成「已支援」** —— 改成後者等於承諾要永久追蹤第三方的支援狀態。
 
 ### ⚠️ 非必要不列舉 AI 工具名
 
@@ -83,7 +83,6 @@ README 安裝段落的工具有增減時，依「支援清單同步規則」一�
 
 - 本 repo 的 `README.md` 是安裝說明的**唯一 SoT**。
 - 行銷 blog **不得抄錄安裝指令原文**，一律連回本 repo。抄過去就一定會漂移。
-- `microservice/invoice_mcp/CLIENT-QUICKSTART.md` 已收斂為一行連結，不要在那裡重新長出內容。
 
 ## endpoint 變更
 
