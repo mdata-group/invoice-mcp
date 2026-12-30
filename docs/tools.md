@@ -9,7 +9,7 @@
 | 欄位 | 說明 |
 | --- | --- |
 | `period` | 5 碼期別字串，例如 `11506` |
-| `oldest_period` | `list_invoices` 可查的最早期別，更早的期別會被拒絕。部分版本不會回傳這個欄位 |
+| `oldest_period` | `list_invoices` 可查的最早期別，更早的期別會被拒絕 |
 | `roc_year` | 民國年，例如 `115` |
 | `western_date` | 西元日期 |
 | `current_month` | 當前月份 1–12 |
