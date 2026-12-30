@@ -141,7 +141,7 @@ repo 內的 `README.md`、`docs/`、`skills/` 之間用相對路徑即可，那�
 | demo GIF | 7/34 = 21% | 沒有金鑰連 `tools/list` 都回 401，無法錄不含真實發票的公開試玩 |
 | 教學影片 | 4/34 = 12% | 同上，且截圖已足夠說明 App 內取金鑰流程 |
 | FAQ 章節 | 3/34 = 9% | 內容已落在[疑難排解](troubleshooting.md) |
-| `docs/` index | 9/20 = 45% | 只有 4 個檔，README 已直連全部 |
+| `docs/` index | 9/20 = 45% | 文件不多，README 已直連各檔；`docs/skills/` 是各 Skill 的測試題，由 [Skill 說明](../skills/README.md) 連結 |
 
 同一批統計裡**確實過半、而我們照做**的：LICENSE 88%、標題層級無跳級 85%、badge 79%、issue template 53%。
 

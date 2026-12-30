@@ -9,6 +9,7 @@
 | 欄位 | 說明 |
 | --- | --- |
 | `period` | 5 碼期別字串，例如 `11506` |
+| `oldest_period` | `list_invoices` 可查的最早期別，更早的期別會被拒絕 |
 | `roc_year` | 民國年，例如 `115` |
 | `western_date` | 西元日期 |
 | `current_month` | 當前月份 1–12 |
@@ -23,6 +24,14 @@
 | `page` | ❌ | 頁碼，預設 1 |
 
 回傳每張發票的：發票號碼、開立時間、金額、幣別、賣方（統編／店名／分類）、品項清單（名稱／數量／單價／小計）、中獎狀態與中獎金額，外加 `paging`（`current_page` / `total_pages` / `total_count`）。
+
+| 欄位 | 說明 |
+| --- | --- |
+| `winning_status` | `winning`（中獎）、`not_winning`（未中獎）、`unchecked`（尚未對獎，例如還沒開獎） |
+| `winning_amount` | 中獎金額 |
+| `is_donated` | 這張發票是否已捐贈 |
+
+`unchecked` 不代表沒中獎，回答時要說還待確認。
 
 **中獎資訊是內含的** —— 不需要另一個工具，直接從清單過濾即可。
 
