@@ -148,7 +148,7 @@ read -r -s INVOICE_MCP_TOKEN && export INVOICE_MCP_TOKEN && codex mcp add invoic
 
 ## 6. 用 Skill 協助查詢
 
-完成 MCP 連線後，如果你的 AI 工具能載入 Agent Skills，可使用[發票查詢 Skill](skills/README.md)。Skill 會引導 AI 確認期別、讀完分頁和依日期篩選。也可以直接使用[查詢範例](docs/prompts.md)。
+完成 MCP 連線後，如果你的 AI 工具能載入 Agent Skills，可使用[發票查詢 Skill](skills/README.md)。Skill 會引導 AI 確認期別、讀完分頁和依日期篩選。想知道有沒有中獎、怎麼領，或判斷中獎通知信真假，可使用其中的中獎守門員。也可以直接使用[查詢範例](docs/prompts.md)。
 
 ## 7. 問題回報
 
